@@ -8,6 +8,8 @@ API reference and guides: [docs.zebracat.ai](https://docs.zebracat.ai)
 npm install @zebracat/ai-sdk ai zod
 ```
 
+Or straight from GitHub: `npm install github:zebracatai/zebracat-ai-sdk ai zod`
+
 Node 20 or newer (AI SDK 7 itself asks for Node 22), AI SDK 6 or newer, zod 3.25+ or 4. It uses the official [`@zebracat/sdk`](https://www.npmjs.com/package/@zebracat/sdk) client.
 
 ## Setup
