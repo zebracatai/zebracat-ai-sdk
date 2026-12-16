@@ -5,10 +5,10 @@ Tools for the [Vercel AI SDK](https://ai-sdk.dev) that call [Zebracat](https://w
 API reference and guides: [docs.zebracat.ai](https://docs.zebracat.ai)
 
 ```bash
-npm install @zebracat/ai-sdk ai zod
+npm install github:zebracatai/zebracat-ai-sdk ai zod
 ```
 
-Or straight from GitHub: `npm install github:zebracatai/zebracat-ai-sdk ai zod`
+The `@zebracat/ai-sdk` package on npm is coming soon; until then, install from GitHub as above. npm builds it during the install, and you import it as `@zebracat/ai-sdk` either way.
 
 Node 20 or newer (AI SDK 7 itself asks for Node 22), AI SDK 6 or newer, zod 3.25+ or 4. It uses the official [`@zebracat/sdk`](https://www.npmjs.com/package/@zebracat/sdk) client.
 
