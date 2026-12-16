@@ -1,0 +1,54 @@
+name: release
+
+# Push a tag vX.Y.Z (equal to package.json "version") to publish that version of @zebracat/ai-sdk to npm.
+#
+# npm Trusted Publishing: GitHub's OIDC token proves this workflow is the publisher, so no npm token is stored and
+# npm adds a provenance statement. npm sets a trusted publisher only on a package that exists, so the first version
+# is published once by hand; then on npmjs.com:
+#   @zebracat/ai-sdk -> Settings -> Trusted Publisher -> GitHub Actions,
+#   organization "zebracatai", repository "zebracat-ai-sdk", workflow "release.yml".
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      # Trusted publishing needs npm 11.5.1 or newer.
+      - run: npm install -g npm@^11.5.1
+      - name: Package version must match the tag
+        run: |
+          case "$GITHUB_REF_NAME" in v[0-9]*.[0-9]*.[0-9]*) ;; *) echo "not a release tag: $GITHUB_REF_NAME" >&2; exit 1 ;; esac
+          have="$(node -p "require('./package.json').version")"
+          if [ "$have" != "${GITHUB_REF_NAME#v}" ]; then
+            echo "package.json is $have but the tag is $GITHUB_REF_NAME" >&2
+            exit 1
+          fi
+      - name: Skip if this version is already on npm
+        id: published
+        run: |
+          if npm view "@zebracat/ai-sdk@${GITHUB_REF_NAME#v}" version >/dev/null 2>&1; then
+            echo "@zebracat/ai-sdk@${GITHUB_REF_NAME#v} is already on npm."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - run: npm ci
+        if: steps.published.outputs.skip != 'true'
+      - run: npm run typecheck && npm test
+        if: steps.published.outputs.skip != 'true'
+      - name: Publish
+        if: steps.published.outputs.skip != 'true'
+        run: npm publish --access public
