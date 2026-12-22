@@ -2,9 +2,8 @@ name: release
 
 # Push a tag vX.Y.Z (equal to package.json "version") to publish that version of @zebracat/ai-sdk to npm.
 #
-# npm Trusted Publishing: GitHub's OIDC token proves this workflow is the publisher, so no npm token is stored and
-# npm adds a provenance statement. npm sets a trusted publisher only on a package that exists, so the first version
-# is published once by hand; then on npmjs.com:
+# The NPM_TOKEN repository secret signs in to npm. The id-token permission lets npm add a provenance statement.
+# To drop the token, set a trusted publisher on npmjs.com, then remove NODE_AUTH_TOKEN below and the secret:
 #   @zebracat/ai-sdk -> Settings -> Trusted Publisher -> GitHub Actions,
 #   organization "zebracatai", repository "zebracat-ai-sdk", workflow "release.yml".
 
@@ -52,3 +51,5 @@ jobs:
       - name: Publish
         if: steps.published.outputs.skip != 'true'
         run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
