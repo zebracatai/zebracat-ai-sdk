@@ -36,7 +36,7 @@ import { generateText, stepCountIs } from "ai";
 import { zebracatTools } from "@zebracat/ai-sdk";
 
 const { text } = await generateText({
-  model: "anthropic/claude-sonnet-4.5",
+  model: "anthropic/claude-sonnet-5.6",
   tools: zebracatTools(), // reads ZEBRACAT_API_KEY
   stopWhen: stepCountIs(5),
   prompt: "Plan a 30 second vertical video about how bees make honey and tell me what it costs.",
