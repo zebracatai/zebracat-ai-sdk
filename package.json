@@ -58,7 +58,7 @@
     "prepublishOnly": "npm run typecheck && npm test"
   },
   "dependencies": {
-    "@zebracat/sdk": "^0.4.0"
+    "@zebracat/sdk": "file:vendor/zebracat-sdk-0.4.0.tgz"
   },
   "peerDependencies": {
     "ai": ">=6",
