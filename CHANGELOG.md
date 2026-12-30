@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.2.0 (2026-12-30)
 
 ### Added
 - `auth: "account"`: use the Zebracat sign-in stored on your computer by `npx @zebracat/sdk login`. It spends your
