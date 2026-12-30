@@ -1,11 +1,15 @@
 import { tool } from "ai";
 import { z } from "zod";
-import { VideoFailedError, WaitTimeoutError, Zebracat } from "@zebracat/sdk";
+import { VideoFailedError, WaitTimeoutError, Zebracat, type ClientOptions } from "@zebracat/sdk";
 
 export interface ZebracatToolsOptions {
   /** API key from studio.zebracat.ai/developers. Default: the ZEBRACAT_API_KEY environment variable. */
   apiKey?: string;
-  /** A ready client, for OAuth or a custom base URL. Takes the place of apiKey. */
+  /** OAuth access token of the person the tools work for, or a function that returns one, called before each request. */
+  accessToken?: ClientOptions["accessToken"];
+  /** "account": use what `npx @zebracat/sdk login` stored on this computer. Not together with apiKey or accessToken. */
+  auth?: ClientOptions["auth"];
+  /** A ready client, for example with a custom base URL. Takes the place of apiKey, accessToken and auth. */
   client?: Zebracat;
   /** Mark zebracat_generate_video as needing approval (AI SDK tool approval), since it spends. Default false. */
   requireApproval?: boolean;
@@ -78,7 +82,8 @@ async function wait(client: Zebracat, taskId: string, timeoutMs: number, signal?
  * zebracat_plan_video, zebracat_answer_question, zebracat_generate_video, zebracat_get_video.
  */
 export function zebracatTools(options: ZebracatToolsOptions = {}) {
-  const client = options.client ?? new Zebracat(options.apiKey ? { apiKey: options.apiKey } : {});
+  const { apiKey, accessToken, auth } = options;
+  const client = options.client ?? new Zebracat({ apiKey: apiKey || undefined, accessToken, auth });
   const planTimeoutMs = options.planTimeoutMs ?? 15 * 60 * 1000;
   const generateTimeoutMs = options.generateTimeoutMs ?? 30 * 60 * 1000;
 

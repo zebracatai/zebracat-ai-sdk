@@ -10,12 +10,30 @@ npm install @zebracat/ai-sdk ai zod
 
 Node 20 or newer (AI SDK 7 itself asks for Node 22), AI SDK 6 or newer, zod 3.25+ or 4. It uses the official [`@zebracat/sdk`](https://www.npmjs.com/package/@zebracat/sdk) client.
 
-## Setup
+## Sign in
 
-Create an API key at [studio.zebracat.ai/developers](https://studio.zebracat.ai/developers) and set it on your server. API keys pay from your API balance. Keep the key server side.
+Pick one way in. An API key spends your API balance; an account sign-in spends your plan's credit.
+
+**API key**, for servers and CI. Create one at [studio.zebracat.ai/developers](https://studio.zebracat.ai/developers) and keep it server side. `zebracatTools()` reads it from the environment, or takes it as `apiKey`.
 
 ```bash
 export ZEBRACAT_API_KEY=sk-...
+```
+
+**Your Zebracat account**, for scripts on your own computer. Run the login once and choose the browser, then ask for that sign-in in the code. It is never used unless you ask. (The login can also store an API key; `auth: "account"` then uses that key.)
+
+```bash
+npx @zebracat/sdk login
+```
+
+```ts
+const tools = zebracatTools({ auth: "account" });
+```
+
+**Your users' accounts**, for an app with its own Zebracat OAuth flow. Pass the person's access token, or a function that returns a current one. The function is called before each request.
+
+```ts
+const tools = zebracatTools({ accessToken: () => getZebracatToken(userId) });
 ```
 
 ## The tools
@@ -60,7 +78,9 @@ const tools = zebracatTools({ requireApproval: true });
 | Option | Default | |
 |---|---|---|
 | `apiKey` | `ZEBRACAT_API_KEY` | Your API key |
-| `client` | | A ready `Zebracat` client from `@zebracat/sdk`, for OAuth tokens or a custom base URL |
+| `accessToken` | | An OAuth access token, or a function that returns one |
+| `auth` | | `"account"`: the sign-in stored by `npx @zebracat/sdk login`. Not together with `apiKey` or `accessToken` |
+| `client` | | A ready `Zebracat` client from `@zebracat/sdk`, for example with a custom base URL. Takes the place of the three above |
 | `requireApproval` | `false` | Mark the generate tool as needing approval |
 | `planTimeoutMs` | 15 minutes | How long the plan tools wait before they return the current phase |
 | `generateTimeoutMs` | 30 minutes | How long the generate tool waits before it returns the current phase |
