@@ -1,6 +1,6 @@
 {
   "name": "@zebracat/ai-sdk",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Vercel AI SDK tools for Zebracat, the AI video generator API: plan, price and make text to video from any AI SDK agent",
   "license": "MIT",
   "author": "Zebracat",
@@ -58,7 +58,7 @@
     "prepublishOnly": "npm run typecheck && npm test"
   },
   "dependencies": {
-    "@zebracat/sdk": "^0.2.0"
+    "@zebracat/sdk": "^0.4.0"
   },
   "peerDependencies": {
     "ai": ">=6",
